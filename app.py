@@ -66,12 +66,25 @@ st.markdown(
     .hero p { color: #dcece2; font-size: 1.02rem; max-width: 700px; margin: 0; }
     .eyebrow { text-transform: uppercase; letter-spacing: .16em; font-size: .72rem; font-weight: 700; color: #c5dfce; }
     .metric-card {
-        background: white; border: 1px solid var(--line); border-radius: 17px;
-        padding: 18px 20px; min-height: 112px; box-shadow: 0 5px 18px rgba(25,55,40,.035);
+        display: flex; flex-direction: column; align-items: flex-start;
+        box-sizing: border-box; width: 100%; min-height: 132px;
+        background: #ffffff; border: 1px solid #dce5dd; border-top: 4px solid #2e8b68;
+        border-radius: 17px; padding: 18px 20px;
+        box-shadow: 0 6px 20px rgba(25,55,40,.07);
+        overflow: hidden;
     }
-    .metric-label { color: #7a8980; font-size: .78rem; font-weight: 700; text-transform: uppercase; letter-spacing: .09em; }
-    .metric-value { color: #18382c; font-family: 'Manrope'; font-size: 1.85rem; font-weight: 800; margin-top: 7px; line-height: 1.1; }
-    .metric-note { color: #849087; font-size: .78rem; margin-top: 5px; }
+    .metric-card .metric-label {
+        display: block; width: 100%; margin: 0 0 8px 0;
+        color: #65766c; font-size: .76rem; line-height: 1.35;
+        font-weight: 800; text-transform: uppercase; letter-spacing: .08em;
+    }
+    .metric-card .metric-value {
+        display: block; color: #18382c; font-family: 'Manrope';
+        font-size: 1.9rem; font-weight: 800; margin: 0; line-height: 1.15;
+    }
+    .metric-card .metric-note {
+        display: block; color: #849087; font-size: .78rem; margin-top: 7px;
+    }
     .section-kicker { color: #2e8b68; text-transform: uppercase; letter-spacing: .14em; font-weight: 800; font-size: .7rem; margin-bottom: 3px; }
     .panel {
         background: white; border: 1px solid var(--line); border-radius: 18px;
@@ -272,9 +285,10 @@ model, metrics, importance, test_results, feature_names = train_model(
 def metric_card(label, value, note=""):
     st.markdown(
         f"""<div class="metric-card">
-        <div class="metric-label">{label}</div>
-        <div class="metric-value">{value}</div>
-        <div class="metric-note">{note}</div></div>""",
+            <div class="metric-label">{label}</div>
+            <div class="metric-value">{value}</div>
+            <div class="metric-note">{note}</div>
+        </div>""",
         unsafe_allow_html=True,
     )
 
