@@ -341,43 +341,41 @@ if page == "Overview":
     st.markdown("### Your field at a glance")
     left, right = st.columns([1.35, 1])
     with left:
-        st.markdown('<div class="panel">', unsafe_allow_html=True)
-        st.markdown("**Yield distribution**")
-        fig, ax = plt.subplots(figsize=(8, 3.2))
-        ax.hist(clean_df["yield_quintal"], bins=18, edgecolor="white", linewidth=1.2)
-        ax.set_xlabel("Yield (quintals per acre)")
-        ax.set_ylabel("Number of farms")
-        ax.spines[["top", "right"]].set_visible(False)
-        ax.grid(axis="y", alpha=.18)
-        fig.tight_layout()
-        st.pyplot(fig, use_container_width=True)
-        plt.close(fig)
-        st.markdown("</div>", unsafe_allow_html=True)
+        # Use a real Streamlit container so the heading and chart stay inside one card.
+        with st.container(border=True):
+            st.markdown("**Yield distribution**")
+            fig, ax = plt.subplots(figsize=(8, 3.2))
+            ax.hist(clean_df["yield_quintal"], bins=18, edgecolor="white", linewidth=1.2)
+            ax.set_xlabel("Yield (quintals per acre)")
+            ax.set_ylabel("Number of farms")
+            ax.spines[["top", "right"]].set_visible(False)
+            ax.grid(axis="y", alpha=.18)
+            fig.tight_layout()
+            st.pyplot(fig, use_container_width=True)
+            plt.close(fig)
     with right:
-        st.markdown('<div class="panel">', unsafe_allow_html=True)
-        st.markdown("**Average yield by soil**")
-        soil_yield = clean_df.groupby("soil_type")["yield_quintal"].mean().sort_values(ascending=False)
-        st.bar_chart(soil_yield, color="#2e8b68", height=245)
-        st.markdown("</div>", unsafe_allow_html=True)
+        # The soil chart heading and bars are kept in the same bordered container.
+        with st.container(border=True):
+            st.markdown("**Average yield by soil**")
+            soil_yield = clean_df.groupby("soil_type")["yield_quintal"].mean().sort_values(ascending=False)
+            st.bar_chart(soil_yield, color="#2e8b68", height=245)
 
     st.markdown("")
     a, b = st.columns([1, 1])
     with a:
-        st.markdown('<div class="panel">', unsafe_allow_html=True)
-        st.markdown("**Dataset health check**")
-        st.write(f"Original records: **{cleaning_info['original_rows']}**")
-        st.write(f"Duplicate rows removed: **{cleaning_info['duplicates_removed']}**")
-        st.write(f"Fahrenheit values converted: **{cleaning_info['fahrenheit_fixed']}**")
-        st.write(f"Missing values after cleaning: **{cleaning_info['missing_values_after']}**")
-        st.markdown("</div>", unsafe_allow_html=True)
+        with st.container(border=True):
+            st.markdown("**Dataset health check**")
+            st.write(f"Original records: **{cleaning_info['original_rows']}**")
+            st.write(f"Duplicate rows removed: **{cleaning_info['duplicates_removed']}**")
+            st.write(f"Fahrenheit values converted: **{cleaning_info['fahrenheit_fixed']}**")
+            st.write(f"Missing values after cleaning: **{cleaning_info['missing_values_after']}**")
     with b:
-        st.markdown('<div class="panel">', unsafe_allow_html=True)
-        st.markdown("**How this prediction works**")
-        st.write("1. Clean and standardize farm records.")
-        st.write("2. Train a Gradient Boosting model on 80% of the data.")
-        st.write("3. Evaluate it on the remaining 20%.")
-        st.write("4. Use your field conditions to estimate yield.")
-        st.markdown("</div>", unsafe_allow_html=True)
+        with st.container(border=True):
+            st.markdown("**How this prediction works**")
+            st.write("1. Clean and standardize farm records.")
+            st.write("2. Train a Gradient Boosting model on 80% of the data.")
+            st.write("3. Evaluate it on the remaining 20%.")
+            st.write("4. Use your field conditions to estimate yield.")
 
 elif page == "Explore Data":
     page_header("DATA EXPLORER", "Know your fields", "Filter farm records, inspect patterns and review the cleaned dataset.")
@@ -403,26 +401,24 @@ elif page == "Explore Data":
     st.markdown("### Compare growing conditions")
     chart1, chart2 = st.columns(2)
     with chart1:
-        st.markdown('<div class="panel">', unsafe_allow_html=True)
-        st.markdown("**Rainfall vs crop yield**")
-        fig, ax = plt.subplots(figsize=(6.5, 3.4))
-        ax.scatter(filtered["rainfall_mm"], filtered["yield_quintal"], alpha=.7, s=34)
-        ax.set_xlabel("Rainfall (mm)")
-        ax.set_ylabel("Yield (quintals/acre)")
-        ax.spines[["top", "right"]].set_visible(False)
-        ax.grid(alpha=.16)
-        fig.tight_layout()
-        st.pyplot(fig, use_container_width=True)
-        plt.close(fig)
-        st.markdown("</div>", unsafe_allow_html=True)
+        with st.container(border=True):
+            st.markdown("**Rainfall vs crop yield**")
+            fig, ax = plt.subplots(figsize=(6.5, 3.4))
+            ax.scatter(filtered["rainfall_mm"], filtered["yield_quintal"], alpha=.7, s=34)
+            ax.set_xlabel("Rainfall (mm)")
+            ax.set_ylabel("Yield (quintals/acre)")
+            ax.spines[["top", "right"]].set_visible(False)
+            ax.grid(alpha=.16)
+            fig.tight_layout()
+            st.pyplot(fig, use_container_width=True)
+            plt.close(fig)
     with chart2:
-        st.markdown('<div class="panel">', unsafe_allow_html=True)
-        st.markdown("**Yield by irrigation**")
-        if not filtered.empty:
-            st.bar_chart(filtered.groupby("irrigation")["yield_quintal"].mean(), color="#d1a24b", height=280)
-        else:
-            st.info("Selected filters ke liye records nahi mile.")
-        st.markdown("</div>", unsafe_allow_html=True)
+        with st.container(border=True):
+            st.markdown("**Yield by irrigation**")
+            if not filtered.empty:
+                st.bar_chart(filtered.groupby("irrigation")["yield_quintal"].mean(), color="#d1a24b", height=280)
+            else:
+                st.info("Selected filters ke liye records nahi mile.")
 
     st.markdown("### Data preparation log")
     log_df = pd.DataFrame({
@@ -441,21 +437,20 @@ elif page == "Explore Data":
 elif page == "Yield Predictor":
     page_header("PREDICT YOUR HARVEST", "What could your field yield?", "Enter the field conditions below to get an estimated crop yield from the trained model.")
     with st.form("yield_prediction_form"):
-        st.markdown('<div class="panel">', unsafe_allow_html=True)
-        st.markdown("#### 01 — Growing conditions")
-        x1, x2, x3 = st.columns(3)
-        with x1:
-            rainfall = st.number_input("Rainfall (mm)", min_value=0.0, max_value=3000.0, value=650.0, step=10.0)
-            fertilizer = st.number_input("Fertilizer (kg)", min_value=0.0, max_value=2000.0, value=120.0, step=5.0)
-        with x2:
-            temperature = st.number_input("Temperature (°C)", min_value=-5.0, max_value=55.0, value=29.0, step=0.5)
-            soil = st.selectbox("Soil type", ["Clay", "Loamy", "Sandy"])
-        with x3:
-            irrigation = st.selectbox("Irrigation available?", ["Yes", "No"])
-            st.markdown("<div style='height:12px'></div>", unsafe_allow_html=True)
-            st.caption("Prediction unit: quintals per acre")
-        submitted = st.form_submit_button("✨  Predict crop yield", use_container_width=True)
-        st.markdown("</div>", unsafe_allow_html=True)
+        with st.container(border=True):
+            st.markdown("#### 01 — Growing conditions")
+            x1, x2, x3 = st.columns(3)
+            with x1:
+                rainfall = st.number_input("Rainfall (mm)", min_value=0.0, max_value=3000.0, value=650.0, step=10.0)
+                fertilizer = st.number_input("Fertilizer (kg)", min_value=0.0, max_value=2000.0, value=120.0, step=5.0)
+            with x2:
+                temperature = st.number_input("Temperature (°C)", min_value=-5.0, max_value=55.0, value=29.0, step=0.5)
+                soil = st.selectbox("Soil type", ["Clay", "Loamy", "Sandy"])
+            with x3:
+                irrigation = st.selectbox("Irrigation available?", ["Yes", "No"])
+                st.markdown("<div style='height:12px'></div>", unsafe_allow_html=True)
+                st.caption("Prediction unit: quintals per acre")
+            submitted = st.form_submit_button("✨  Predict crop yield", use_container_width=True)
 
     if submitted:
         input_row = pd.DataFrame([{
@@ -508,33 +503,31 @@ elif page == "Model Insights":
 
     left, right = st.columns(2)
     with left:
-        st.markdown('<div class="panel">', unsafe_allow_html=True)
-        st.markdown("**What drives the prediction?**")
-        fig, ax = plt.subplots(figsize=(6.5, 4))
-        ax.barh(importance.index, importance.values)
-        ax.set_xlabel("Feature importance")
-        ax.spines[["top", "right"]].set_visible(False)
-        ax.grid(axis="x", alpha=.16)
-        fig.tight_layout()
-        st.pyplot(fig, use_container_width=True)
-        plt.close(fig)
-        st.markdown("</div>", unsafe_allow_html=True)
+        with st.container(border=True):
+            st.markdown("**What drives the prediction?**")
+            fig, ax = plt.subplots(figsize=(6.5, 4))
+            ax.barh(importance.index, importance.values)
+            ax.set_xlabel("Feature importance")
+            ax.spines[["top", "right"]].set_visible(False)
+            ax.grid(axis="x", alpha=.16)
+            fig.tight_layout()
+            st.pyplot(fig, use_container_width=True)
+            plt.close(fig)
     with right:
-        st.markdown('<div class="panel">', unsafe_allow_html=True)
-        st.markdown("**Predicted vs actual yield**")
-        fig, ax = plt.subplots(figsize=(6.5, 4))
-        ax.scatter(test_results["Actual"], test_results["Predicted"], alpha=.72, s=38)
-        low = min(test_results.min().min(), test_results.max().min())
-        high = max(test_results.max().max(), test_results.max().max())
-        ax.plot([low, high], [low, high], linestyle="--", linewidth=1.5)
-        ax.set_xlabel("Actual yield")
-        ax.set_ylabel("Predicted yield")
-        ax.spines[["top", "right"]].set_visible(False)
-        ax.grid(alpha=.16)
-        fig.tight_layout()
-        st.pyplot(fig, use_container_width=True)
-        plt.close(fig)
-        st.markdown("</div>", unsafe_allow_html=True)
+        with st.container(border=True):
+            st.markdown("**Predicted vs actual yield**")
+            fig, ax = plt.subplots(figsize=(6.5, 4))
+            ax.scatter(test_results["Actual"], test_results["Predicted"], alpha=.72, s=38)
+            low = min(test_results.min().min(), test_results.max().min())
+            high = max(test_results.max().max(), test_results.max().max())
+            ax.plot([low, high], [low, high], linestyle="--", linewidth=1.5)
+            ax.set_xlabel("Actual yield")
+            ax.set_ylabel("Predicted yield")
+            ax.spines[["top", "right"]].set_visible(False)
+            ax.grid(alpha=.16)
+            fig.tight_layout()
+            st.pyplot(fig, use_container_width=True)
+            plt.close(fig)
 
     st.markdown("### Evaluation summary")
     st.write(f"- Test error is approximately **{metrics['error_pct']:.1f}%** of the average actual yield.")
