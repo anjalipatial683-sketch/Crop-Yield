@@ -65,25 +65,42 @@ st.markdown(
     .hero h1 { color: white !important; font-size: 2.45rem; margin: 4px 0 8px 0; }
     .hero p { color: #dcece2; font-size: 1.02rem; max-width: 700px; margin: 0; }
     .eyebrow { text-transform: uppercase; letter-spacing: .16em; font-size: .72rem; font-weight: 700; color: #c5dfce; }
+    /* KPI cards: strong, visible card boundary and all text kept inside */
     .metric-card {
-        display: flex; flex-direction: column; align-items: flex-start;
-        box-sizing: border-box; width: 100%; min-height: 132px;
-        background: #ffffff; border: 1px solid #dce5dd; border-top: 4px solid #2e8b68;
-        border-radius: 17px; padding: 18px 20px;
-        box-shadow: 0 6px 20px rgba(25,55,40,.07);
-        overflow: hidden;
+        display: flex !important; flex-direction: column !important;
+        align-items: flex-start !important; justify-content: flex-start !important;
+        box-sizing: border-box !important; width: 100% !important;
+        min-height: 154px !important; height: 100% !important;
+        background: #ffffff !important;
+        border: 2px solid #b8cdbd !important;
+        border-top: 6px solid #1f6b50 !important;
+        border-radius: 16px !important; padding: 19px 17px !important;
+        box-shadow: 0 7px 19px rgba(25,55,40,.10) !important;
+        overflow: hidden !important; gap: 0 !important;
     }
     .metric-card .metric-label {
-        display: block; width: 100%; margin: 0 0 8px 0;
-        color: #65766c; font-size: .76rem; line-height: 1.35;
-        font-weight: 800; text-transform: uppercase; letter-spacing: .08em;
+        display: block !important; width: 100% !important;
+        min-height: 2.5em; margin: 0 0 9px 0 !important;
+        color: #52665a !important; font-size: .72rem !important;
+        line-height: 1.35 !important; font-weight: 800 !important;
+        text-transform: uppercase; letter-spacing: .065em;
+        overflow-wrap: anywhere;
     }
     .metric-card .metric-value {
-        display: block; color: #18382c; font-family: 'Manrope';
-        font-size: 1.9rem; font-weight: 800; margin: 0; line-height: 1.15;
+        display: block !important; width: 100% !important;
+        color: #18382c !important; font-family: 'Manrope', sans-serif !important;
+        font-size: 1.95rem !important; font-weight: 800 !important;
+        margin: 0 !important; line-height: 1.15 !important;
     }
     .metric-card .metric-note {
-        display: block; color: #849087; font-size: .78rem; margin-top: 7px;
+        display: block !important; width: 100% !important;
+        color: #718078 !important; font-size: .76rem !important;
+        line-height: 1.35 !important; margin-top: 8px !important;
+    }
+    @media (max-width: 900px) {
+        .metric-card { min-height: 140px !important; padding: 16px 14px !important; }
+        .metric-card .metric-label { font-size: .68rem !important; }
+        .metric-card .metric-value { font-size: 1.7rem !important; }
     }
     .section-kicker { color: #2e8b68; text-transform: uppercase; letter-spacing: .14em; font-weight: 800; font-size: .7rem; margin-bottom: 3px; }
     .panel {
